@@ -1,5 +1,21 @@
+**FATEC JAHU · Faculdade de Tecnologia de Jahu**
 
-<p align="left" style="font-size:28px;"><strong><em>Documentação Singularys</em></strong></p>
+**Curso:** Desenvolvimento de Software Multiplataforma · **Turma:** 2025.2
+
+**Singularys: Portal de Contratação e Gestão de VPS**
+
+**Versão 3.0 · 3º semestre (2026.2)** · Última atualização: 30/11/2026
+
+**Autor:** José Augusto Zen Ferri
+
+| Semestre | Marco |
+| --- | --- |
+| 1º (2025.2) | Concepção: proposta, Canvas, protótipo no Figma, e primeira modelagem |
+| 2º (2026.1) | Base funcional: cadastro, contas, planos, checkout simulado, painel administrativo, VPS com provisionamento **simulado** e modelo entidade-relacionamento |
+| 3º (2026.2) | Operação real: VPS reais no Proxmox VE, banco não relacional (MongoDB), IHC com personas e MoLIC, evolução do design system, arquitetura distribuída, rede IPv6, assistente virtual com Inteligência Artificial e exportação de documentos em PDF |
+
+<br>
+
   <summary><strong>Sumário</strong></summary>
 
 - [Resumo](#resumo)
@@ -31,22 +47,6 @@
   - [Convenções do projeto](#convenções-do-projeto)
 - [12. Síntese do terceiro semestre](#12-síntese-do-terceiro-semestre)
 - [13. Referências](#13-referências)
-
-**FATEC JAHU · Faculdade de Tecnologia de Jahu**
-
-**Curso:** Desenvolvimento de Software Multiplataforma · **Turma:** 2025.2
-
-**Singularys: Portal de Contratação e Gestão de VPS**
-
-**Versão 3.0 · 3º semestre (2026.2)** · Última atualização: 26/11/2026
-
-**Autor:** José Augusto Zen Ferri
-
-| Semestre | Marco |
-| --- | --- |
-| 1º (2025.2) | Concepção: proposta, Canvas, protótipo no Figma, e primeira modelagem |
-| 2º (2026.1) | Base funcional: cadastro, contas, planos, checkout simulado, painel administrativo, VPS com provisionamento **simulado** e modelo entidade-relacionamento |
-| 3º (2026.2) | Operação real: VPS reais no Proxmox VE, banco não relacional (MongoDB), IHC com personas e MoLIC, evolução do design system, arquitetura distribuída, rede IPv6, assistente virtual com Inteligência Artificial e exportação de documentos em PDF |
 
 ### Resumo
 
