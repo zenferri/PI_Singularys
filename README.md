@@ -1,7 +1,6 @@
 
-<p align="left" style="font-size:28px;"><strong><em>Documentação do PI</em></strong></p>
-<details>
-  <summary><strong>📑 Sumário</strong></summary>
+<p align="left" style="font-size:28px;"><strong><em>Documentação Singularys</em></strong></p>
+  <summary><strong>Sumário</strong></summary>
 
 - [Resumo](#resumo)
 - [1. Introdução](#1-introdução)
@@ -32,8 +31,6 @@
   - [Convenções do projeto](#convenções-do-projeto)
 - [12. Síntese do terceiro semestre](#12-síntese-do-terceiro-semestre)
 - [13. Referências](#13-referências)
-
-</details>
 
 **FATEC JAHU · Faculdade de Tecnologia de Jahu**
 
