@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+<p align="center"><a href="https://mythos.singularys.net">https://mythos.singularys.net</a></p>
+
 <p align="center"><strong>FATEC JAHU · Faculdade de Tecnologia de Jahu</strong></p>
 
 <p align="center"><strong>Curso:</strong> Desenvolvimento de Software Multiplataforma · <strong>Turma:</strong> 2025.2</p>
