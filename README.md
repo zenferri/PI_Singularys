@@ -100,11 +100,7 @@ Com a integração realizada no terceiro semestre, o problema se ampliou. Já n�
 
 ### Justificativa
 
-A proposta justifica-se pela necessidade de modernização do processo de contratação e entrega de infraestrutura virtualizada. Em um ambiente de mercado cada vez mais orientado à automação, sistemas capazes de oferecer autonomia ao cliente e rastreabilidade ao provedor tornam-se diferenciais competitivos relevantes.
-
-Do ponto de vista acadêmico, o projeto permite aplicar, em um caso prático, conceitos centrais da Engenharia de Software, como levantamento de requisitos, modelagem de dados, arquitetura em camadas, separação de responsabilidades, desenvolvimento orientado a domínio, validação de fluxos, segurança de aplicação web e documentação técnica. O sistema também dialoga com temas atuais da computação, como computação em nuvem, virtualização, provisionamento de infraestrutura, automação e controle de acesso.
-
-A escolha por PHP, MariaDB e Bootstrap também possui justificativa pedagógica e operacional. Essas tecnologias permitem implementação objetiva, são amplamente documentadas, possuem boa compatibilidade com ambientes de hospedagem tradicionais e favorecem a entrega de um protótipo funcional dentro do prazo acadêmico. Ao mesmo tempo, a adoção do padrão MVC e de práticas como PDO, *prepared statements*, *soft delete*, versionamento de schema e design system demonstra preocupação com qualidade, manutenção e evolução do software.
+A proposta justifica-se pela necessidade de modernizar a contratação e a entrega de infraestrutura virtualizada: num mercado orientado à automação, oferecer autonomia ao cliente e rastreabilidade ao provedor é um diferencial competitivo. Do ponto de vista acadêmico, o projeto aplica num caso real conceitos centrais da Engenharia de Software, como levantamento de requisitos, modelagem de dados, arquitetura em camadas, segurança de aplicação web e documentação técnica. A escolha inicial por PHP, MariaDB e Bootstrap atendeu ao prazo acadêmico por serem tecnologias objetivas e bem documentadas, e práticas como PDO, *prepared statements*, *soft delete* e versionamento de schema garantiram qualidade e espaço para evolução.
 
 A justificativa ganhou, no terceiro semestre, também um argumento de mercado. Os endereços IPv4 são escassos e cada vez mais caros, enquanto o IPv6 oferece endereços públicos em abundância. Entregar VPS apenas com IPv6 público reduz esse custo, e os tradutores ligados pelo próprio painel garantem o acesso ao que ainda existe somente em IPv4.
 
@@ -440,45 +436,11 @@ A coleção `catalogo_vigente` dispensa índice adicional, pois é consultada se
 
 # 6. Diagrama de classes
 
-O diagrama de classes representa a visão orientada a objetos do Singularys. Diferentemente do DER, que descreve tabelas, chaves e relacionamentos de banco de dados, o diagrama de classes apresenta os principais objetos da aplicação, seus atributos, métodos e dependências.
-
-Na versão do segundo semestre, a modelagem de classes precisa refletir não apenas as entidades de domínio, mas também a arquitetura MVC utilizada na implementação. Por isso, o diagrama combina classes de controle, persistência, domínio e serviços. Essa abordagem é adequada ao estágio acadêmico do projeto porque permite visualizar como a requisição percorre a aplicação.
-
-#### Diagrama de Classes
+O diagrama de classes do segundo semestre apresenta os principais objetos da aplicação, com seus atributos, métodos e relacionamentos, refletindo a arquitetura MVC então utilizada.
 
 ![Diagrama de Classes](./assets/diagramaClasses.png)
 
-#### Explicação do Diagrama de Classes
-
-#### Leitura do Diagrama de Classes
-
-A leitura do diagrama começa pela classe `Usuario`, que representa a pessoa que acessa o sistema. Essa classe concentra informações essenciais de identificação e autenticação, como nome, e-mail, senha protegida por hash, telefone, situação de ativação e datas de criação e atualização. Seus métodos indicam comportamentos gerais esperados no sistema, como realizar login, encerrar sessão, realizar pedido e iniciar uma conversa com a assistente virtual. Dessa forma, o usuário aparece como ponto de partida das principais interações do portal.
-
-O controle de permissões é representado pelas classes `Papel` e `UsuarioPapel`. A classe `Papel` define os perfis de acesso existentes no sistema, enquanto `UsuarioPapel` funciona como classe associativa entre usuários e papéis. Essa estrutura permite que um mesmo usuário possua diferentes níveis de permissão, conforme sua função dentro da plataforma. A relação entre essas classes demonstra a adoção de um modelo flexível de controle de acesso, adequado para diferenciar clientes, operadores e administradores.
-
-A classe `Plano` representa os produtos oferecidos pela plataforma, isto é, os planos de VPS disponíveis para contratação. Ela reúne informações como nome, quantidade de CPU, memória RAM, armazenamento, preço e situação de ativação. Seus métodos indicam operações administrativas básicas, como ativar, desativar e alterar o preço de um plano. Essa classe se relaciona diretamente com `Pedido`, pois cada contratação realizada pelo usuário deve estar vinculada a um plano previamente cadastrado.
-
-A classe `Pedido` representa a solicitação de contratação feita pelo usuário. Ela armazena o status do pedido, o valor da contratação e as datas de criação e atualização. Seus métodos indicam comportamentos como criar pedido, cancelar pedido e atualizar status. O relacionamento entre `Usuario` e `Pedido` demonstra que um usuário pode realizar várias contratações ao longo do tempo. Já o relacionamento entre `Plano` e `Pedido` indica que cada pedido está associado a um plano contratado.
-
-A classe `Pagamento` representa a etapa financeira do processo. Ela contém dados como meio de pagamento, status, identificação da transação no gateway, chave de idempotência, valor e data de confirmação. A presença da chave de idempotência é relevante porque demonstra preocupação com segurança e confiabilidade no processamento financeiro, evitando que uma mesma transação seja processada mais de uma vez em caso de repetição de eventos ou falhas de comunicação. O relacionamento entre `Pedido` e `Pagamento` indica que cada pedido gera um pagamento correspondente.
-
-Após a contratação e confirmação do pagamento, o sistema passa ao domínio operacional, representado principalmente pela classe `MaquinaVirtual`. Essa classe reúne os dados técnicos da VPS, como identificador no ambiente de virtualização, nó do servidor, hostname, endereço IP, status, quantidade de CPU, memória, disco e modelo utilizado para criação. Seus métodos representam ações do ciclo de vida da máquina virtual, como ligar, desligar, reiniciar e provisionar. Assim, a classe `MaquinaVirtual` sintetiza a entrega técnica do serviço contratado pelo cliente.
-
-A classe `Credencial` representa os dados de acesso associados à máquina virtual. Ela possui informações como usuário da VM, senha protegida por hash, tipo de hash utilizado e data de criação. Seus métodos indicam comportamentos como gerar credenciais e alterar senha. O relacionamento entre `MaquinaVirtual` e `Credencial` demonstra que uma máquina pode possuir credenciais associadas para permitir o acesso controlado ao ambiente provisionado.
-
-A classe `EventoProvisionamento` registra os acontecimentos técnicos relacionados ao processo de criação e configuração da máquina virtual. Ela contém tipo, status, mensagem e data de criação do evento. Essa estrutura é importante para rastreabilidade, auditoria e diagnóstico de falhas, pois permite acompanhar as etapas executadas durante o provisionamento. O relacionamento entre `Pedido` e `EventoProvisionamento` indica que os eventos técnicos podem ser acompanhados a partir da contratação que originou o processo.
-
-A classe `LogAuditoria` representa o registro das ações relevantes realizadas dentro do sistema. Ela armazena a ação executada, sua descrição, endereço IP, agente de usuário e data de criação. O relacionamento com `Usuario` demonstra que as operações importantes podem ser vinculadas ao usuário responsável, contribuindo para segurança, governança e controle administrativo da aplicação.
-
-A classe `FilaTarefa` representa o processamento assíncrono de tarefas. Ela contém informações como tipo da tarefa, dados em formato JSON, status, número de tentativas, eventual erro e data de criação. Seus métodos indicam a possibilidade de adicionar tarefas à fila, executá-las e reprocessá-las em caso de falha. Conceitualmente, essa classe é relevante porque certas operações, como provisionamento de máquinas virtuais ou integrações externas, podem ser demoradas e não devem bloquear a navegação do usuário no portal.
-
-O diagrama também contempla o módulo de interação com a assistente virtual, a ser implementado no sprint 3, representado pelas classes `Conversa`, `Mensagem` e `FeedbackIA`. A classe `Conversa` representa uma sessão de atendimento iniciada pelo usuário. A classe `Mensagem` registra as mensagens trocadas durante essa conversa, indicando remetente, conteúdo e data de criação. A classe `FeedbackIA`, por sua vez, permite registrar uma avaliação da interação, com nota e comentário. Esse conjunto demonstra a possibilidade de evolução do sistema para incorporar atendimento inteligente e coleta de feedback dos usuários.
-
-Por fim, a classe `Token` representa códigos ou identificadores temporários utilizados em fluxos de segurança, como verificação de e-mail, recuperação de senha ou validação de ações específicas. Ela possui token protegido por hash, data de expiração e data de criação, além de métodos para gerar, validar e revogar tokens. O relacionamento entre `Usuario` e `Token` indica que cada usuário pode possuir múltiplos tokens ao longo do tempo, conforme as operações de segurança realizadas.
-
-Em síntese, o diagrama demonstra que o Singularys foi modelado a partir de três grandes domínios. O primeiro é o domínio administrativo, composto por usuários, papéis, tokens e logs de auditoria. O segundo é o domínio comercial, formado por planos, pedidos e pagamentos. O terceiro é o domínio operacional, composto por máquinas virtuais, credenciais, eventos de provisionamento e tarefas assíncronas. Além disso, o modelo prevê um domínio complementar de interação inteligente, representado pelas conversas, mensagens e feedbacks da assistente virtual.
-
-Essa organização permite compreender o funcionamento geral do sistema sem expor detalhes sensíveis da implementação. O usuário acessa o portal, possui permissões, escolhe um plano, realiza um pedido, efetua o pagamento e, a partir disso, o sistema registra a máquina virtual e os eventos de provisionamento. Paralelamente, logs, tokens e filas de tarefas oferecem suporte à segurança, auditoria e confiabilidade da aplicação. Portanto, o diagrama cumpre o papel de representar a arquitetura conceitual do Singularys de forma clara, segura e adequada ao contexto acadêmico.
+O diagrama organiza o sistema em três domínios. O **administrativo** reúne `Usuario`, ponto de partida das interações, com identificação e autenticação; `Papel` e `UsuarioPapel`, que atribuem perfis de acesso; `Token`, para códigos temporários de verificação e recuperação; e `LogAuditoria`, que registra ação, IP e autor de cada operação relevante. O **comercial** reúne `Plano`, `Pedido` e `Pagamento`, este com chave de idempotência para impedir que a mesma transação seja processada duas vezes. O **operacional** reúne `MaquinaVirtual`, com os dados técnicos e as ações de ligar, desligar, reiniciar e provisionar; `Credencial`, com os dados de acesso à máquina; `EventoProvisionamento`, que registra cada etapa da criação para rastreabilidade; e `FilaTarefa`, que executa em segundo plano as operações demoradas. Um quarto domínio, previsto para o sprint seguinte, representava o atendimento por assistente virtual, com `Conversa`, `Mensagem` e `FeedbackIA`.
 
 No terceiro semestre, a implementação confirmou parte do que o diagrama previa e corrigiu outra parte. A tabela compara cada classe prevista com a forma que ela assumiu no sistema em operação:
 
@@ -497,45 +459,18 @@ A arquitetura também ganhou camadas que o diagrama não representava. Os **Serv
 
 # 7. Estudo de viabilidade
 
-No segundo semestre, a implementação do Singularys foi analisada sob quatro perspectivas principais: técnica, operacional, financeira e de mercado. Essa análise permite demonstrar que o projeto é viável tanto como atividade acadêmica quanto como base para evolução futura em ambiente real.
+No segundo semestre, a viabilidade foi analisada sob quatro perspectivas.
 
-#### Viabilidade Técnica
-
-A solução demonstra viabilidade técnica porque utiliza tecnologias consolidadas, documentadas e compatíveis com ambientes de hospedagem tradicionais. O uso de **PHP 8** permite desenvolvimento web com baixa complexidade de implantação. O **MariaDB** oferece persistência relacional robusta e adequada à modelagem do sistema. O **PDO** fornece uma camada segura de acesso ao banco de dados, enquanto o **Bootstrap 5** permite construção de interface responsiva com agilidade.
-
-A escolha do padrão **MVC** reforça a manutenibilidade da aplicação, separando responsabilidades entre controle, apresentação, persistência e domínio. A estrutura também é compatível com evolução futura para serviços externos, como integração com gateway de pagamento real, API de virtualização e assistente de IA.
-
-A infraestrutura planejada, com virtualização e **cloud-init**, também é tecnicamente viável. As plataformas de virtualização oferecem API para criação e gerenciamento de VMs, enquanto o cloud-init permite parametrizar instâncias a partir de templates. Embora o provisionamento real ainda não estivesse automatizado naquela versão acadêmica, o domínio operacional foi modelado para suportar essa etapa.
-
-#### Viabilidade Operacional
-
-Do ponto de vista operacional, o Singularys reduz a dependência de controles manuais e distribui responsabilidades entre o cliente e a administração. O cliente passa a realizar cadastro, contratação e configuração inicial da VPS pelo próprio portal. A administração, por sua vez, conta com painel para consulta e gerenciamento de contas, planos, pedidos e pagamentos.
-
-A estrutura em dashboards facilita o acompanhamento das máquinas virtuais e permite que o estado da VPS seja comunicado de forma clara ao usuário. Estados como "Aguardando Configuração", "Ligada" e "Desligada" contribuem para transparência operacional.
-
-A adoção de eventos de provisionamento também favorece diagnóstico e auditoria, pois permite registrar cada etapa relevante do ciclo de vida da máquina virtual.
-
-#### Viabilidade Financeira
-
-O projeto é financeiramente viável porque utiliza tecnologias livres ou de baixo custo. PHP, MariaDB, Bootstrap, a plataforma de virtualização e o cloud-init podem ser utilizados sem custos diretos de licenciamento no contexto proposto. Além disso, o desenvolvimento acadêmico reduz custos de implantação inicial.
-
-Em cenário real, a plataforma poderia reduzir tempo de atendimento, diminuir retrabalho administrativo e ampliar a capacidade de venda de VPS sem crescimento proporcional da equipe técnica. O modelo também permite expansão futura para planos recorrentes, upgrades, renovações automáticas e integração com gateways de pagamento.
-
-#### Viabilidade de Mercado
-
-Existe demanda consistente por VPS entre desenvolvedores, pequenas empresas, estudantes, agências, profissionais autônomos e negócios que necessitam hospedar aplicações, APIs, bancos de dados ou ambientes de teste. A possibilidade de contratar e configurar uma VPS por portal próprio aumenta a competitividade de provedores de menor porte.
-
-O Singularys apresenta potencial de mercado por unir simplicidade de contratação, gestão centralizada e preparação para automação. Ainda que a versão atual seja acadêmica, o projeto demonstra um caminho realista para modernização de provedores que já possuem infraestrutura virtualizada, mas ainda dependem de processos comerciais e operacionais manuais.
+- **Técnica:** as tecnologias escolhidas (PHP 8, MariaDB, PDO, Bootstrap 5) são consolidadas e documentadas, o MVC favorece a manutenção, e as plataformas de virtualização oferecem API e cloud-init para automatizar a criação de VMs a partir de templates.
+- **Operacional:** o cliente passa a contratar e configurar a VPS pelo portal, a administração ganha um painel de gestão, e os estados e eventos de cada máquina tornam a operação transparente e auditável.
+- **Financeira:** a base é de software livre, sem custo de licença, e a automação permite vender mais VPS sem crescer a equipe na mesma proporção.
+- **Mercado:** há demanda consistente por VPS entre desenvolvedores, pequenas empresas, estudantes e agências, e um portal próprio torna competitivos os provedores de menor porte que ainda dependem de processos manuais.
 
 No terceiro semestre, a análise pôde ser refeita com o sistema em operação. A viabilidade técnica deixou de ser hipótese: o datacenter está em funcionamento, a plataforma está no ar e cada VPS é conferida por dentro antes de chegar ao cliente. A viabilidade operacional se confirmou na prática, pois o cliente passou a fazer sozinho o que antes dependia da equipe: implantar o servidor, instalar aplicações, abrir portas, ligar os tradutores de rede e recomeçar do zero. Do ponto de vista financeiro, a base continua aberta, agora também com MongoDB, Node.js e Debian, e a entrega apenas com IPv6 público evita o custo crescente do IPv4. Quanto ao mercado, concorrentes como DigitalOcean, Hostinger, Locaweb e Magalu.cloud confirmam a demanda, e o diferencial do Singularys está na soma de aplicações prontas, IPv6 com tradutores no painel e um assistente que ensina a usar o servidor.
 
 # 8. Regras de negócio (Modelo canvas)
 
-O modelo de negócio foi estruturado com base na metodologia **Business Model Canvas**, desenvolvida por Osterwalder e Pigneur. O Canvas permite representar, em uma única visão, os principais elementos do empreendimento, como proposta de valor, segmentos de clientes, canais, relacionamento, fontes de receita, recursos-chave, atividades-chave, parcerias e estrutura de custos.
-
-No contexto do Singularys, a proposta de valor está relacionada à oferta de contratação simplificada de VPS, com autonomia para o cliente e gestão centralizada para o provedor. O público-alvo inclui desenvolvedores, estudantes, pequenas empresas, profissionais de tecnologia, agências digitais e organizações que precisam de servidores virtuais com baixo atrito de contratação.
-
-A imagem do Canvas deve permanecer vinculada ao arquivo original do projeto:
+O modelo de negócio foi estruturado com o **Business Model Canvas** (Osterwalder e Pigneur), que reúne numa só visão proposta de valor, segmentos de clientes, canais, relacionamento, receitas, recursos, atividades, parcerias e custos. A proposta de valor do Singularys é a contratação simplificada de VPS, com autonomia para o cliente e gestão centralizada para o provedor, voltada a desenvolvedores, estudantes, pequenas empresas e agências.
 
 ![Canvas de Modelo de Negócio](./assets/canvas.png)
 
