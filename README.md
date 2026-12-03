@@ -388,19 +388,7 @@ A tabela `maquinas_virtuais` é o elo entre o domínio comercial e o operacional
 
 ![Diagrama ER do banco Singularys](./assets/db_singularys.jpeg)
 
-No terceiro semestre, o modelo relacional continuou evoluindo de forma incremental, da versão v22 à v89 do schema. Cada versão acrescenta o que a anterior não previa, sem reescrevê-la. Os principais marcos foram:
-
-| Versões | O que trouxe |
-| --- | --- |
-| v22 a v26 | VM real ligada à conta, cloud-init, pool de IPs (`pool_ips`), vários nodes e progresso real da implantação |
-| v27 a v36 | Marketplace de aplicações (`mkt_*`), rede isolada das VPS e rotas por endereço (`vps_proxy_routes`) |
-| v37 a v49 | Segurança (sessões, segundo fator, proteção do terminal), ator "sistema" na auditoria, períodos de plano, aviso de vencimento e suspensão |
-| v50 a v53 | **Saga de operações** (`operations`, `operation_eventos`) e caixa de saída (`outbox`) |
-| v54 a v68 | API própria, tokens de aplicativo, sessões no banco, perfis de equipe; `provisionamento_solicitacoes` saiu, substituída pela saga |
-| v69 a v84 | Toda ação na VPS vira operação rastreável; o compose das aplicações sai do MariaDB e vai para o MongoDB; relatórios do reconciliador e notificações |
-| v85 a v89 | Fábrica de templates e `termos_aceites`, para o contrato em PDF |
-
-> **\[Inserir\]** o DER atualizado (v89), salvo como `./assets/der_v89.png`.
+No terceiro semestre, o modelo relacional continuou evoluindo de forma incremental. 
 
 ## Banco não relacional
 
