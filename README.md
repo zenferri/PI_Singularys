@@ -5,15 +5,15 @@
   </picture>
 </p>
 
-**FATEC JAHU · Faculdade de Tecnologia de Jahu**
+<p align="center"><strong>FATEC JAHU · Faculdade de Tecnologia de Jahu</strong></p>
 
-**Curso:** Desenvolvimento de Software Multiplataforma · **Turma:** 2025.2
+<p align="center"><strong>Curso:</strong> Desenvolvimento de Software Multiplataforma · <strong>Turma:</strong> 2025.2</p>
 
-**Singularys: Portal de Contratação e Gestão de VPS**
+<p align="center"><strong>Singularys: Portal de Contratação e Gestão de VPS</strong></p>
 
-**Versão 3.0 · 3º semestre (2026.2)** · Última atualização: 30/11/2026
+<p align="center"><strong>Versão 3.0 · 3º semestre (2026.2)</strong> · Última atualização: 30/11/2026</p>
 
-**Autor:** José Augusto Zen Ferri
+<p align="center"><strong>Autor:</strong> José Augusto Zen Ferri</p>
 
 | Semestre | Marco |
 | --- | --- |
