@@ -1,3 +1,9 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/singularys-logo-fundo-escuro-2166.png">
+    <img src="./assets/singularys-logo-fundo-claro-2166.png" alt="Singularys." width="420">
+  </picture>
+</p>
 
 **FATEC JAHU · Faculdade de Tecnologia de Jahu**
 
